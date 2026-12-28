@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WARHAMMER 40,000 | THE GRIM DARK FUTURE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: #e5dfd0;
+    font-family: "Microsoft JhengHei", sans-serif;
+}
+
+/* 導覽列 */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.85);
+    z-index: 100;
+    border-bottom: 1px solid #5b3024;
+}
+
+.logo {
+    color: #c9a45c;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #c99b4a;
+}
+
+/* 首頁 */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    /* 【圖片1：首頁大背景圖】 */
+    background:
+    linear-gradient(rgba(0,0,0,.45),#101010),
+    url("https://truth.bahamut.com.tw/s01/202412/forum/7506/777d13fbd39d36de5fb78d5492f11bc0.JPG") center/cover;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 100px);
+    color: #d2b16c;
+    letter-spacing: 8px;
+}
+
+.hero p {
+    font-size: 18px;
+    letter-spacing: 5px;
+    margin-top: 20px;
+}
+
+.hero button {
+    margin-top: 40px;
+    padding: 15px 40px;
+    background: #751f19;
+    color: white;
+    border: 1px solid #c9a45c;
+    cursor: pointer;
+    letter-spacing: 3px;
+}
+
+.hero button:hover {
+    background: #a12c20;
+}
+
+/* 共用區塊 */
+section {
+    padding: 110px 10%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    color: #c9a45c;
+    letter-spacing: 5px;
+}
+
+.section-title p {
+    color: #888;
+    margin-top: 12px;
+    letter-spacing: 3px;
+}
+
+/* 文字與圖片排版 */
+.content {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+.content.reverse {
+    flex-direction: row-reverse;
+}
+
+.content img {
+    width: 50%;
+    min-height: 300px;
+    object-fit: cover;
+    border: 1px solid #76502c;
+}
+
+.text {
+    flex: 1;
+    line-height: 2.2;
+}
+
+.text h3 {
+    color: #c9a45c;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.text p {
+    color: #bbb;
+}
+
+/* 混沌 */
+.chaos {
+    background: #1a1010;
+}
+
+/* 種族卡片 */
+.races {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.race-card {
+    background: #1b1b1b;
+    border: 1px solid #49352b;
+    text-align: center;
+    overflow: hidden;
+}
+
+.race-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.race-card h3 {
+    padding: 20px 10px 8px;
+    color: #c9a45c;
+}
+
+.race-card p {
+    padding: 0 15px 20px;
+    color: #999;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 銀河區塊 */
+.galaxy {
+    text-align: center;
+
+    /* 【圖片：銀河地圖背景】 */
+    background:
+    linear-gradient(rgba(0,0,0,.55),#101010),
+    url("https://s.yimg.com/lo/mysterio/api/8821c5321699fa718c52b8bac92a4c8f6b1d82ef7f8940438d5ac6c404496ad5/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fs.yimg.com%2Fos%2Fcreatr-uploaded-images%2F2025-02%2Fff0f8de0-e42f-11ef-b7fc-730134473e88") center/cover;
+}
+
+.galaxy p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 2.2;
+    color: #ccc;
+}
+
+/* 結尾 */
+footer {
+    padding: 100px 20px;
+    text-align: center;
+
+    /* 【圖片：結尾戰場背景】 */
+    background:
+    linear-gradient(rgba(0,0,0,.65),#000),
+    url("https://assets.warhammer-community.com/thh_legionscale-jun23-image1_spacemarines-p0khq5gymv.jpg") center/cover;
+}
+
+footer h2 {
+    font-size: 38px;
+    color: #c9a45c;
+    letter-spacing: 5px;
+}
+
+footer p {
+    margin-top: 25px;
+    color: #aaa;
+    letter-spacing: 2px;
+}
+
+/* RWD */
+@media(max-width: 850px) {
+    nav {
+        padding: 15px 4%;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 11px;
+    }
+
+    .content,
+    .content.reverse {
+        flex-direction: column;
+    }
+
+    .content img {
+        width: 100%;
+    }
+
+    .races {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    nav div:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .races {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 導覽列 -->
+<nav>
+    <div class="logo">WARHAMMER 40K</div>
+    <div>
+        <a href="#empire">帝國</a>
+        <a href="#chaos">混沌</a>
+        <a href="#races">種族</a>
+        <a href="#galaxy">銀河</a>
+    </div>
+</nav>
+
+<!-- 01 首頁 -->
+<header class="hero">
+
+    <!-- 右上角姓名與學號 -->
+    <div class="student-info">
+        詹暄彬  BI1131019
+    </div>
+
+    <h1>WARHAMMER 40000</h1>
+    <p>IN THE GRIM DARKNESS OF THE FAR FUTURE</p>
+
+    <button onclick="document.getElementById('empire').scrollIntoView()">
+        ENTER THE GALAXY
+    </button>
+
+</header>
+
+<!-- 02 人類帝國 -->
+<section id="empire">
+    <div class="section-title">
+        <h2>IMPERIUM OF MAN</h2>
+        <p>人類帝國</p>
+    </div>
+
+    <div class="content">
+        <!-- 【圖片2：人類帝國圖片】 -->
+        <img src="https://assets.warhammer-community.com/thh_loyalists-june25-image7_ultramarines-xsazbpsc83.jpg" alt="人類帝國">
+
+        <div class="text">
+            <h3>人類最後的希望</h3>
+            <p>
+                在遙遠的未來，人類建立了橫跨銀河的龐大帝國。
+                帝國以神皇為信仰核心，統治著無數星球，
+                並依靠龐大的軍隊抵禦外來威脅。
+            </p>
+            <p>
+                然而，這個帝國早已陷入腐敗、宗教狂熱與無盡戰爭。
+                人類為了生存，只能在黑暗中持續奮戰。
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 03 混沌 -->
+<section id="chaos" class="chaos">
+    <div class="section-title">
+        <h2>THE CHAOS</h2>
+        <p>混沌與亞空間</p>
+    </div>
+
+    <div class="content reverse">
+        <!-- 【圖片3：混沌與亞空間圖片】 -->
+        <img src="https://truth.bahamut.com.tw/s01/202006/7db4af6bde1bfededbac168db00d8745.JPG" alt="混沌勢力">
+
+        <div class="text">
+            <h3>來自亞空間的恐懼</h3>
+            <p>
+                亞空間是一個由情緒、思想與靈魂力量構成的異次元。
+                它既是星際航行的重要途徑，也是無數恐怖存在的來源。
+            </p>
+            <p>
+                混沌勢力由四位邪神主宰：
+                恐虐象徵戰爭與殺戮、納垢象徵腐敗與疾病、
+                色孽象徵極端慾望、奸奇象徵變化與陰謀。
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 04 銀河種族 -->
+<section id="races">
+    <div class="section-title">
+        <h2>THE GALAXY FACTIONS</h2>
+        <p>銀河中的主要勢力</p>
+    </div>
+
+    <div class="races">
+
+        <div class="race-card">
+            <!-- 【圖片4-1：獸人】 -->
+            <img src="https://i.redd.it/02aspm2ghkp51.jpg" alt="獸人">
+            <h3>ORKS</h3>
+            <p>天生熱愛戰鬥的綠皮生物，以戰爭與破壞為樂。</p>
+        </div>
+
+        <div class="race-card">
+            <!-- 【圖片4-2：泰倫蟲族】 -->
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmX85RCSZxHbod8RRG53CTJ__6cG6-mNT-TAwT7Z6675YRzQJfj0VfccNX&s=10" alt="泰倫蟲族">
+            <h3>TYRANIDS</h3>
+            <p>來自銀河之外的吞噬者，以吸收生物質不斷進化。</p>
+        </div>
+
+        <div class="race-card">
+            <!-- 【圖片4-3：靈族】 -->
+            <img src="https://assets.warhammer-community.com/40k_drukharifaction-masthead-eayds6zth0.jpg" alt="靈族">
+            <h3>AELDARI</h3>
+            <p>曾經輝煌的古老種族，擁有高度發展的靈能與科技。</p>
+        </div>
+
+        <div class="race-card">
+            <!-- 【圖片4-4：太空死靈】 -->
+            <img src="https://truth.bahamut.com.tw/s01/202604/ad03e2fe4345deeaeca48dad0fcf417f.JPG" alt="太空死靈">
+            <h3>NECRONS</h3>
+            <p>沉睡數百萬年的古老機械種族，正逐漸重返銀河。</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 05 銀河背景 -->
+<section id="galaxy" class="galaxy">
+    <div class="section-title">
+        <h2>THE 41ST MILLENNIUM</h2>
+        <p>第 41 個千年</p>
+    </div>
+
+    <!-- 【圖片5：銀河地圖】 -->
+    <img src="https://truth.bahamut.com.tw/s01/201810/aeeb3958ead6915abd506f3489305ce3.JPG"
+         alt="戰錘銀河地圖"
+         style="width:90%;max-width:900px;margin-bottom:35px;
+         border:1px solid #8b653c;">
+
+    <p>
+        這是一個距離我們極其遙遠的未來。
+        人類帝國面臨來自異形、混沌與內部腐敗的威脅。
+        銀河中沒有真正的和平，也沒有真正的安全。
+        無數文明在戰火中興衰，所有種族都為自己的生存而戰。
+    </p>
+</section>
+
+<!-- 06 結尾 -->
+<footer>
+    <h2>ONLY WAR</h2>
+    <p>
+        在遙遠未來的黑暗中，唯有戰爭。
+    </p>
+    <p style="font-size:12px;margin-top:50px;">
+        WARHAMMER 40,000 | THE GRIM DARK FUTURE
+    </p>
+</footer>
+
+</body>
+</html>
